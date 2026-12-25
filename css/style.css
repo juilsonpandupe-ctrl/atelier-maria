@@ -1,0 +1,481 @@
+
+/* =========================
+   1. VARIÁVEIS E RESET
+========================= */
+
+:root {
+    --color-background: #F8F5EF;
+    --color-secondary: #E8DED0;
+    --color-dark: #302820;
+    --color-text: #65594C;
+    --color-accent: #A88755;
+    --color-white: #FFFFFF;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    --container-width: 1180px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--color-background);
+    color: var(--color-dark);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(90%, var(--container-width));
+    margin-inline: auto;
+}
+
+.section-padding {
+    padding: 100px 0;
+}
+
+/* =========================
+   2. HEADER E NAVEGAÇÃO
+========================= */
+
+.header {
+    background: var(--color-background);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--color-secondary);
+}
+
+.navbar {
+    min-height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 9px;
+    letter-spacing: 5px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--color-accent);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: var(--color-dark);
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* =========================
+   3. HERO
+========================= */
+
+.hero {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    background:
+            linear-gradient(
+                    90deg,
+                    rgba(248,245,239,0.75) 0%,
+                    rgba(248,245,239,0.45) 45%,
+                    rgba(248,245,239,0.05) 100%
+            ),
+            url('../bens/images/trabalho01.jpeg')
+            center/cover no-repeat;
+}
+.hero-content {
+    padding-block: 100px;
+}
+
+.eyebrow {
+    color: var(--color-accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.12;
+    font-weight: 500;
+    max-width: 650px;
+}
+
+.hero h1 span {
+    color: var(--color-accent);
+    font-style: italic;
+}
+
+.hero-description {
+    max-width: 480px;
+    color: var(--color-text);
+    margin: 25px 0 30px;
+    font-size: 15px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* =========================
+   4. BOTÕES
+========================= */
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--color-dark);
+    color: var(--color-white);
+}
+
+.btn-primary:hover {
+    background: var(--color-accent);
+}
+
+.btn-secondary {
+    border: 1px solid var(--color-dark);
+    color: var(--color-dark);
+}
+
+.btn-secondary:hover {
+    background: var(--color-dark);
+    color: var(--color-white);
+}
+
+/* =========================
+   5. TÍTULOS DE SECÇÃO
+========================= */
+
+.section-heading {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 55px;
+}
+
+.section-heading h2,
+.about h2,
+.contact h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.section-heading > p:last-child {
+    color: var(--color-text);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* =========================
+   6. SERVIÇOS
+========================= */
+
+.services {
+    background: var(--color-white);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    padding: 35px 28px;
+    background: var(--color-background);
+    border: 1px solid var(--color-secondary);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+}
+
+.service-number {
+    font-family: var(--font-heading);
+    font-size: 35px;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size: 13px;
+    color: var(--color-text);
+}
+
+/* =========================
+   7. SOBRE
+========================= */
+
+.about {
+    background: var(--color-secondary);
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-content > p {
+    color: var(--color-text);
+    font-size: 15px;
+}
+
+/* =========================
+   8. PORTFÓLIO
+========================= */
+.portfolio-item {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.05);
+}
+.portfolio-item02 {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+}
+
+.portfolio-item02 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.portfolio-item02:hover img {
+    transform: scale(1.05);
+}
+.portfolio-item03 {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+}
+
+.portfolio-item03 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.portfolio-item03:hover img {
+    transform: scale(1.05);
+}
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.portfolio-placeholder {
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-secondary);
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: 22px;
+}
+
+/* =========================
+   9. CONTACTOS
+========================= */
+
+.contact {
+    background: var(--color-secondary);
+    text-align: center;
+}
+
+.contact-content {
+    max-width: 650px;
+}
+
+.contact-content > p:not(.eyebrow) {
+    color: var(--color-text);
+    margin: 20px 0 30px;
+    font-size: 14px;
+}
+
+/* =========================
+   10. FOOTER
+========================= */
+
+.footer {
+    background: var(--color-dark);
+    color: var(--color-white);
+    padding: 45px 0;
+    text-align: center;
+}
+
+.footer .logo {
+    display: inline-block;
+}
+
+.footer p {
+    color: #C8BEB2;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* =========================
+   11. RESPONSIVIDADE
+========================= */
+
+@media (max-width: 768px) {
+
+    .section-padding {
+        padding: 70px 0;
+    }
+
+    .navbar {
+        min-height: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: var(--color-background);
+        padding: 25px 5%;
+        flex-direction: column;
+        gap: 20px;
+        border-bottom: 1px solid var(--color-secondary);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 560px;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-placeholder {
+        min-height: 240px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        text-align: center;
+    }
+
+}
+.about-image {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 4px;
+}
